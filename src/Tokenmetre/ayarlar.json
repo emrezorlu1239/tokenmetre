@@ -1,0 +1,4 @@
+{
+  "BaglantiCumlesi": "Host=localhost;Port=5432;Database=yz_maliyet_masaustu;Username=postgres;Password=SIFRENIZ",
+  "LmStudioUrl": "http://localhost:1234"
+}

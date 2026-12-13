@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RootNamespace>Tokenmetre</RootNamespace>
+    <AssemblyName>Tokenmetre</AssemblyName>
+    <AssemblyTitle>Tokenmetre — Yapay Zekâ Maliyet Takip Sistemi</AssemblyTitle>
+    <Version>1.0.0</Version>
+    <!-- .NET 8 yoksa makinedeki daha yeni .NET (ör. 10) ile çalışır -->
+    <RollForward>LatestMajor</RollForward>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Database-First: only the ADO.NET driver, no ORM -->
+    <PackageReference Include="Npgsql" Version="8.0.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="ayarlar.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

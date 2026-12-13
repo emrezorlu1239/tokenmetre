@@ -1,0 +1,41 @@
+# Tokenmetre Kurumsal — AI Model Usage & Cost Tracking (Desktop)
+
+BSM 211 Database Management Systems course project (Sakarya University, Fall 2026) — single-company desktop edition.
+A Windows Forms app where a company's teams track AI model usage, API keys and monthly project budgets.
+Most business rules live in **PostgreSQL** (functions, a stored procedure and triggers); the app is a thin layer over hand-written SQL (Database-First, no ORM, no Entity Framework).
+
+**Stack:** PostgreSQL 16 · C# 12 / .NET 8 Windows Forms · Npgsql 8
+All visuals (budget meter, charts, the token-flow start screen) are custom GDI+ controls; no chart or UI libraries.
+
+## What's inside
+
+| Path | Content |
+|---|---|
+| `db/00_reset.sql` … `db/04_seed.sql` | Schema (16 tables, `model → api_model / lokal_model` inheritance), 8 functions/procedure, 7 triggers, sample data |
+| `db/05_tests.sql` | Constraint and trigger tests (everything rolls back) |
+| `db/seed_generator.py` | Regenerates `04_seed.sql` deterministically |
+| `src/Tokenmetre/` | The Windows Forms application (`Tokenmetre.sln` at the root) |
+| `docs/er_diagram.drawio` / `.png` | Crow's Foot ER diagram |
+| `docs/RAPOR_TASLAGI.md` | Report text in Turkish (business rules, relational schema, function/trigger list) |
+
+## Setup (Windows)
+
+1. Install **PostgreSQL 16** and **Visual Studio 2022** (".NET desktop development" workload).
+2. Create and load the database from PowerShell in the project folder:
+
+   ```powershell
+   .\kurulum.ps1
+   ```
+
+   It asks for the `postgres` password, creates `yz_maliyet_masaustu` and loads every SQL file.
+   Run it again any time to reset the sample data (useful right before the defense).
+3. Put the same password into `src/Tokenmetre/ayarlar.json`.
+4. Open `Tokenmetre.sln` in Visual Studio and press **F5**. NuGet restores Npgsql automatically.
+
+On the start screen pick who you are; calls you make are recorded under that user.
+
+## The "Yeni çağrı" screen and LM Studio
+
+Local models answer for real if LM Studio's server is running (`LmStudioUrl` in `ayarlar.json`) and the model name matches. Otherwise, and always for API models, the answer is simulated — the system keeps only the last four characters of an API key, so it never holds a usable secret. Either way the call is stored with `CALL cagri_kaydet(...)` and the triggers compute its cost.
+
+Prices in the sample data are representative, not official.
