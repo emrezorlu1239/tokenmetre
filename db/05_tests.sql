@@ -5,6 +5,8 @@
 \set ON_ERROR_STOP 0
 \echo '--- T1/T2/T3: Ürün Açıklaması Üretici bütçesi dolana kadar çağrı ---'
 BEGIN;
+-- bu ayın limitini test için 0,02 $'a indir (ROLLBACK ile geri alınır)
+UPDATE butce SET limit_tutar = 0.02 WHERE proje_id=2 AND donem=date_trunc('month', now())::date;
 SELECT round(harcanan,4) AS harcanan_once, limit_tutar FROM butce WHERE proje_id=2 AND donem=date_trunc('month', now())::date;
 CALL cagri_kaydet(7, 2, 1, 6000, 1500, 4000, 'BASARILI', 'test', 'test', NULL);
 SELECT round(harcanan,4) AS harcanan_sonra, limit_tutar FROM butce WHERE proje_id=2 AND donem=date_trunc('month', now())::date;

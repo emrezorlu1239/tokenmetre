@@ -6,6 +6,12 @@ $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
 if (-not $Sifre) {
+    # ayarlar.json'da kayıtlı şifre varsa onu kullan (baslat.cmd ilk açılışta yazar)
+    $json = Get-Content "src\Tokenmetre\ayarlar.json" -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
+    $kayitli = [regex]::Match([string]$json, 'Password=([^";]*)').Groups[1].Value
+    if ($kayitli -and $kayitli -ne "SIFRENIZ") { $Sifre = $kayitli }
+}
+if (-not $Sifre) {
     $secure = Read-Host "postgres kullanıcısının şifresi" -AsSecureString
     $Sifre = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure))
 }

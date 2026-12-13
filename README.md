@@ -20,6 +20,8 @@ All visuals (budget meter, charts, the token-flow start screen) are custom GDI+ 
 | `docs/er_diagram.drawio` / `er_diagram_drawio.png` | Crow's Foot ER diagram (draw.io) |
 | `docs/screenshots/` | Screenshots of every screen, including trigger and constraint behaviour |
 | `baslat.cmd` | One-click start: creates the database if missing, builds and runs the app |
+| `kurulum.cmd` | One-click reset: recreates the database with the sample data |
+| `testleri_calistir.cmd` | Runs `db/05_tests.sql` and saves the output to `db/05_tests_cikti.txt` |
 | `docs/RAPOR_TASLAGI.md` | Report text in Turkish (business rules, relational schema, function/trigger list) |
 
 ## Setup (Windows)
