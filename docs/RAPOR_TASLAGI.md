@@ -30,7 +30,7 @@ Maliyeti veritabanı hesaplar. API modellerinde token sayısı sağlayıcının 
 
 Köşeli parantez, kuralın veritabanında nasıl uygulandığını gösterir.
 
-1. Her kullanıcı tam olarak bir takıma aittir; bir takımda birden çok kullanıcı olabilir. [FK]
+1. Takım adları tektir. Her kullanıcı tam olarak bir takıma aittir; bir takımda birden çok kullanıcı olabilir. [UNIQUE, FK]
 2. Kullanıcıların e-posta adresi tektir. Rol geliştirici, analist veya yöneticidir. [UNIQUE, CHECK]
 3. Bir takım birden çok proje yürütebilir; her proje tek bir takıma aittir. Bir takımda aynı adlı iki proje olamaz. [FK, UNIQUE]
 4. Proje aktif ya da arşivdir. Arşivlenen projenin tüm API anahtarları otomatik olarak pasife alınır ve arşivdeki projede yeni çağrı yapılamaz. [Trigger 6, `cagri_kaydet`]
