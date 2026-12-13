@@ -4,7 +4,9 @@ BSM 211 Database Management Systems course project (Sakarya University, Fall 202
 A Windows Forms app where a company's teams track AI model usage, API keys and monthly project budgets.
 Most business rules live in **PostgreSQL** (functions, a stored procedure and triggers); the app is a thin layer over hand-written SQL (Database-First, no ORM, no Entity Framework).
 
-**Stack:** PostgreSQL 16 · C# 12 / .NET 8 Windows Forms · Npgsql 8
+**Stack:** PostgreSQL 16–18 · C# 12 / .NET 8 Windows Forms · Npgsql 8
+
+📄 Full course report (Turkish): [`docs/Rapor.pdf`](docs/Rapor.pdf)
 All visuals (budget meter, charts, the token-flow start screen) are custom GDI+ controls; no chart or UI libraries.
 
 ## What's inside
@@ -15,12 +17,14 @@ All visuals (budget meter, charts, the token-flow start screen) are custom GDI+ 
 | `db/05_tests.sql` | Constraint and trigger tests (everything rolls back) |
 | `db/seed_generator.py` | Regenerates `04_seed.sql` deterministically |
 | `src/Tokenmetre/` | The Windows Forms application (`Tokenmetre.sln` at the root) |
-| `docs/er_diagram.drawio` / `.png` | Crow's Foot ER diagram |
+| `docs/er_diagram.drawio` / `er_diagram_drawio.png` | Crow's Foot ER diagram (draw.io) |
+| `docs/screenshots/` | Screenshots of every screen, including trigger and constraint behaviour |
+| `baslat.cmd` | One-click start: creates the database if missing, builds and runs the app |
 | `docs/RAPOR_TASLAGI.md` | Report text in Turkish (business rules, relational schema, function/trigger list) |
 
 ## Setup (Windows)
 
-1. Install **PostgreSQL 16** and **Visual Studio 2022** (".NET desktop development" workload).
+1. Install **PostgreSQL 16 or newer** and **Visual Studio 2022** (".NET desktop development" workload).
 2. Create and load the database from PowerShell in the project folder:
 
    ```powershell
@@ -39,3 +43,16 @@ On the start screen pick who you are; calls you make are recorded under that use
 Local models answer for real if LM Studio's server is running (`LmStudioUrl` in `ayarlar.json`) and the model name matches. Otherwise, and always for API models, the answer is simulated — the system keeps only the last four characters of an API key, so it never holds a usable secret. Either way the call is stored with `CALL cagri_kaydet(...)` and the triggers compute its cost.
 
 Prices in the sample data are representative, not official.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Panel](docs/screenshots/02_panel.jpg) | ![Budget trigger](docs/screenshots/12_tetik_butce_red.jpg) |
+| Dashboard: budget meter (`kalan_butce`), per-model report (`proje_maliyet_raporu`), team report and savings suggestions | `trg_cagri_02_butce` rejects a call once the monthly budget is used up |
+| ![Model comparison](docs/screenshots/11_karsilastirma.jpg) | ![Archive trigger](docs/screenshots/15_tetik_arsiv_anahtar.jpg) |
+| `model_karsilastir`: quality vs. cost of every model used with a template | Archiving a project: `trg_proje_arsiv` deactivates its API keys |
+
+## ER diagram
+
+![ER diagram](docs/er_diagram_drawio.png)
