@@ -55,6 +55,17 @@ Prices in the sample data are representative, not official.
 | ![Model comparison](docs/screenshots/11_karsilastirma.jpg) | ![Archive trigger](docs/screenshots/15_tetik_arsiv_anahtar.jpg) |
 | `model_karsilastir`: quality vs. cost of every model used with a template | Archiving a project: `trg_proje_arsiv` deactivates its API keys |
 
+### Database tests in Valentina Studio
+
+The steps of `db/05_tests.sql` were also run in the Valentina Studio 18 SQL editor; every test that changes data runs inside `BEGIN … ROLLBACK`.
+
+| | |
+|---|---|
+| ![Schema](docs/screenshots/valentina_v_schema.jpg) | ![Budget warnings](docs/screenshots/valentina_v27_butce_uyari.jpg) |
+| 16 tables, 15 functions (8 + 7 trigger functions), 20 relationships | `trg_cagri_03_harcama` writes the 80% and 100% budget warnings |
+| ![Constraint errors](docs/screenshots/valentina_t7_11_hatalar.jpg) | ![Version and price triggers](docs/screenshots/valentina_t14_15_versiyon_fiyat.jpg) |
+| Immutable calls, inheritance FK/CHECK, `model_ekle`, partial unique index | `trg_versiyon_no` and `trg_api_model_fiyat` |
+
 ## ER diagram
 
 ![ER diagram](docs/er_diagram_drawio.png)
